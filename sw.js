@@ -1,11 +1,13 @@
 const APP_BASE = new URL("./", self.registration.scope);
 const APP_ROOT_URL = APP_BASE.href;
 const APP_INDEX_URL = new URL("index.html", APP_BASE).href;
+const APP_EXIT_URL = new URL("exit.html", APP_BASE).href;
 const API_PREFIX = new URL("api/", APP_BASE).pathname;
-const CACHE_NAME = `fuori-gioco-v5-${APP_BASE.pathname.replace(/[^a-z0-9]/gi, "-")}`;
+const CACHE_NAME = `fuori-gioco-v6-${APP_BASE.pathname.replace(/[^a-z0-9]/gi, "-")}`;
 const APP_SHELL = [
   APP_ROOT_URL,
   APP_INDEX_URL,
+  APP_EXIT_URL,
   new URL("manifest.json", APP_BASE).href,
   new URL("icon.svg", APP_BASE).href,
   new URL("icon-192.png", APP_BASE).href,
@@ -88,6 +90,13 @@ function fetchWithTimeout(request, ms = 5000) {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
+
+  if (url.href === APP_EXIT_URL && request.method === "GET") {
+    event.respondWith(
+      caches.match(APP_EXIT_URL).then((cached) => cached || fetch(request)),
+    );
+    return;
+  }
 
   if (
     request.method !== "GET" ||
