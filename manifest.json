@@ -1,0 +1,31 @@
+{
+  "name": "FUORI GIOCO — Riprendi il controllo. Ricomincia da te.",
+  "short_name": "Fuori Gioco",
+  "description": "App web gratuita e installabile per accompagnare chi affronta il gioco d'azzardo e le persone vicine.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e8",
+  "theme_color": "#1c4f56",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
